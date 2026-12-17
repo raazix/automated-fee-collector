@@ -189,6 +189,11 @@ cp .env.example .env
 
 On the very first run, a Chrome window will open and pause, asking you to scan the WhatsApp Web QR code with your phone. Once authenticated, the session is cached locally in `.chrome_wa_profile/` for subsequent runs.
 
+to run the venv
+```bash
+.venv\Scripts\activate
+```
+
 ### Dry Run / Preview
 Always run this first to verify calculations and message formatting. It prints directly to the console without opening a browser.
 ```bash

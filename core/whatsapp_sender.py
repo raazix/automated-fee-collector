@@ -12,6 +12,8 @@ import time
 from typing import Optional
 from urllib.parse import quote
 
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
@@ -68,20 +70,16 @@ class WhatsAppSender:
         self.quit()
 
     def _launch(self):
-        import undetected_chromedriver as uc
-
-        logger.info("Launching Chrome (undetected)...")
-        opts = uc.ChromeOptions()
+        logger.info("Launching Chrome...")
+        opts = ChromeOptions()
         opts.add_argument(f"--user-data-dir={self._profile}")
         opts.add_argument("--no-sandbox")
         opts.add_argument("--disable-dev-shm-usage")
+        opts.add_argument("--disable-blink-features=AutomationControlled")
+        opts.add_experimental_option("excludeSwitches", ["enable-automation"])
+        opts.add_experimental_option("useAutomationExtension", False)
 
-        major_ver = _detect_chrome_major_version()
-        if major_ver:
-            logger.info(f"Detected Chrome major version: {major_ver}")
-            self.driver = uc.Chrome(options=opts, version_main=major_ver)
-        else:
-            self.driver = uc.Chrome(options=opts)
+        self.driver = webdriver.Chrome(options=opts)
 
         self.driver.maximize_window()
         self.driver.get("https://web.whatsapp.com")

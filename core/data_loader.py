@@ -121,6 +121,8 @@ def _clean(df):
     for m in config.MONTH_COLUMNS:
         # Strip and convert to uppercase to easily check for NA
         df[m] = df[m].astype(str).str.strip().str.upper()
+        # Cast to object to allow mixed types (numeric and 'NA' string)
+        df[m] = df[m].astype(object)
         # Create a mask for values that are NOT explicitly NA
         # We handle NaN strings (pandas representation of empty) as well
         not_na_mask = ~df[m].isin(['NA', 'N/A', '-', 'NOT APPLICABLE'])
